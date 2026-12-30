@@ -1,0 +1,13 @@
+{
+  "image": "examples/03-pesan-aman.png",
+  "source": "VisionPsy2-490M on-device via QVAC SDK, 31.198s",
+  "prompt": "This is a screenshot of a chat or SMS message. Transcribe ALL visible text exactly as written, line by line, including sender name, links and numbers. Do not translate. Do not add commentary. Do not invent text that is not visible. If part of the text is blurry or cut off, write [tidak terbaca] for that part.",
+  "transcript": "Ibu online  \nNak, nanti pulang mampir beli beras ya. Ayah sudah di rumah, kita makan malam bersama jam tujuh. Hati-hati di jalan. 09.41",
+  "score": 0,
+  "level": "TIDAK TERDETEKSI",
+  "hits": [],
+  "steps": [
+    "Tidak ada tanda bahaya yang terdeteksi dari teks yang terbaca.",
+    "Ini bukan jaminan aman: tetap periksa pengirim sebelum bertindak."
+  ]
+}

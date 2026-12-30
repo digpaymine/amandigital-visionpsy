@@ -1,0 +1,46 @@
+{
+  "image": "examples/02-otp-blur.png",
+  "source": "VisionPsy2-490M on-device via QVAC SDK, 16.574s",
+  "prompt": "This is a screenshot of a chat or SMS message. Transcribe ALL visible text exactly as written, line by line, including sender name, links and numbers. Do not translate. Do not add commentary. Do not invent text that is not visible. If part of the text is blurry or cut off, write [tidak terbaca] for that part.",
+  "transcript": "CS Bank Aman online\n\nKami dari customer service bank. Akun anda akan diblokir dalam 2 jam. Kirimkan kode OTP dan PIN anda untuk verifikasi, lalu instal aplikasi berikut:",
+  "score": 100,
+  "level": "TINGGI",
+  "hits": [
+    {
+      "id": "asks_otp",
+      "weight": 40,
+      "label": "Meminta kode OTP / kode verifikasi",
+      "evidence": "OTP"
+    },
+    {
+      "id": "asks_password_pin",
+      "weight": 40,
+      "label": "Meminta kata sandi / PIN",
+      "evidence": "PIN anda"
+    },
+    {
+      "id": "install_apk",
+      "weight": 35,
+      "label": "Menyuruh memasang file APK di luar toko resmi",
+      "evidence": "instal aplikasi berikut"
+    },
+    {
+      "id": "urgency_threat",
+      "weight": 20,
+      "label": "Tekanan waktu / ancaman akun diblokir",
+      "evidence": "Akun anda akan diblokir"
+    },
+    {
+      "id": "impersonation",
+      "weight": 15,
+      "label": "Mengaku dari bank / instansi resmi lewat pesan pribadi",
+      "evidence": "CS Bank"
+    }
+  ],
+  "steps": [
+    "Jangan klik tautan, jangan balas, jangan transfer.",
+    "Jangan berikan OTP, PIN, kata sandi, atau seed phrase ke siapa pun.",
+    "Hubungi bank/instansi lewat nomor resmi di kartu atau aplikasi resmi.",
+    "Blokir dan laporkan pengirim, lalu hapus pesannya."
+  ]
+}
