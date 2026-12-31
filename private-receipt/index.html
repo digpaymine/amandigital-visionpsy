@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Private Receipt — merchant checkout prototype (simulation)</title>
+<style>
+  body{font-family:system-ui,sans-serif;margin:0;background:#0f1420;color:#e8ecf4}
+  main{max-width:760px;margin:0 auto;padding:24px}
+  .card{background:#182034;border:1px solid #2a3550;border-radius:12px;padding:18px;margin:14px 0}
+  label{display:block;margin:10px 0 4px;font-size:14px;color:#aeb9d4}
+  input{width:100%;padding:10px;border-radius:8px;border:1px solid #2a3550;background:#0f1420;color:#e8ecf4;box-sizing:border-box}
+  button{background:#f0b90b;color:#111;border:0;border-radius:8px;padding:11px 18px;font-weight:700;cursor:pointer;margin-top:14px}
+  .tag{display:inline-block;background:#3a2f05;color:#f0b90b;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+  code{color:#9fd0ff;word-break:break-all}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  td,th{border-bottom:1px solid #2a3550;padding:8px;text-align:left;vertical-align:top}
+  .hidden{color:#7ee2a8}.seen{color:#f0b90b}
+</style>
+</head>
+<body>
+<main>
+  <h1>Private Receipt</h1>
+  <p><span class="tag">PROTOTYPE — LOCAL SIMULATION, NO FUNDS MOVE</span></p>
+  <p>Merchant checkout where the merchant gets proof of payment — amount, invoice, time — without seeing the buyer's address, balance, or history. Target rail: AnomaPay shielded transfers (integration pending backend credentials; this demo simulates the flow).</p>
+
+  <section class="card">
+    <h2>1. Merchant creates invoice</h2>
+    <label>Amount (USDC)</label><input id="amount" type="number" value="12.50" step="0.01" min="0">
+    <label>Memo</label><input id="memo" value="Coffee beans 1kg">
+    <button id="makeInvoice">Create invoice</button>
+    <p id="invoiceOut"></p>
+  </section>
+
+  <section class="card">
+    <h2>2. Buyer pays (simulated shielded step)</h2>
+    <p>The buyer's identity and balance stay inside the shielded pool. In a real AnomaPay flow this step is a shielded transfer to the merchant's Pay Address.</p>
+    <button id="pay" disabled>Pay privately (simulation)</button>
+    <p id="payOut"></p>
+  </section>
+
+  <section class="card">
+    <h2>3. Selective-disclosure receipt (what the merchant receives)</h2>
+    <div id="receiptOut"><p>No receipt yet.</p></div>
+  </section>
+
+  <section class="card">
+    <h2>Visibility model</h2>
+    <table>
+      <tr><th>Information</th><th>Merchant</th><th>Public chain observer</th></tr>
+      <tr><td>Invoice amount + memo</td><td class="seen">Visible (on receipt)</td><td class="hidden">Hidden in shielded transfer</td></tr>
+      <tr><td>Buyer address / identity</td><td class="hidden">Hidden</td><td class="hidden">Hidden in shielded transfer</td></tr>
+      <tr><td>Buyer balance &amp; history</td><td class="hidden">Hidden</td><td class="hidden">Hidden</td></tr>
+      <tr><td>Deposit into / withdrawal from shielded pool</td><td class="hidden">Hidden</td><td class="seen">Visible on-chain (edge)</td></tr>
+    </table>
+    <p>Edges remain visible in real shielded systems; proving/transaction services may see metadata during processing. Source: Anoma privacy guarantees documentation.</p>
+  </section>
+</main>
+<script>
+let invoice=null;
+const $=id=>document.getElementById(id);
+function fakeHash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(16).padStart(8,'0');}
+$('makeInvoice').onclick=()=>{
+  const amount=parseFloat($('amount').value), memo=$('memo').value.trim();
+  if(!(amount>0)||!memo){$('invoiceOut').textContent='Enter a valid amount and memo.';return;}
+  invoice={id:'INV-'+fakeHash(amount+memo+Date.now()),amount,memo,created:new Date().toISOString()};
+  $('invoiceOut').innerHTML='Invoice <code>'+invoice.id+'</code> — '+amount.toFixed(2)+' USDC — '+memo;
+  $('pay').disabled=false;
+};
+$('pay').onclick=()=>{
+  if(!invoice)return;
+  $('payOut').textContent='Shielded payment simulated. Buyer identity and balance were not disclosed.';
+  $('receiptOut').innerHTML='<table>'+
+    '<tr><td>Invoice</td><td><code>'+invoice.id+'</code></td></tr>'+
+    '<tr><td>Amount paid</td><td>'+invoice.amount.toFixed(2)+' USDC</td></tr>'+
+    '<tr><td>Memo</td><td>'+invoice.memo+'</td></tr>'+
+    '<tr><td>Paid at</td><td>'+new Date().toISOString()+'</td></tr>'+
+    '<tr><td>Buyer address</td><td class="hidden">Not disclosed</td></tr>'+
+    '<tr><td>Buyer balance / history</td><td class="hidden">Not disclosed</td></tr></table>';
+};
+</script>
+</body>
+</html>
